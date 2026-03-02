@@ -86,7 +86,7 @@ EzPDFDownloader::EzPDFDownloader(QWidget* parent)
 
 void EzPDFDownloader::browseExcel()
 {
-    newTasksReady = false;
+    newTasksReady = false; //Bliver aldrig læst
     QString file = QFileDialog::getOpenFileName(
         this,
         "Select Excel File",
@@ -138,7 +138,7 @@ void EzPDFDownloader::startDownload()
 
     QThreadPool* pool = QThreadPool::globalInstance();
 
-    total = m_Tasks.size();
+    total = m_Tasks.size(); //Hvis der ikke er nogen m_tasks så er der division med 0. Tjek her
     completed = 0;
     emit progressUpdated(completed);
     m_Futures.clear();
@@ -150,7 +150,7 @@ void EzPDFDownloader::startDownload()
                 PDF_Downloader::DownloadStatus status = PDF_Downloader::downloadTaskWorker(task, outputPath, retryCheckBox->isChecked());
                 
                 int done = ++completed;
-                int percent = (done * 100) / total;
+                int percent = (done * 100) / total; //<-- Div med 0 her muligt.
 
                 emit progressUpdated(percent);
 
@@ -169,7 +169,7 @@ void EzPDFDownloader::onProgressUpdate(int percentage)
     {
         for (auto& future : m_Futures)
         {
-            future.waitForFinished();
+            future.waitForFinished(); //Hvorfor er dette nødvendigt? Hvis den bliver kaldt med 100% færdig burde der vel ikke være flere.. Right? ;)
         }
         
         writeResultsToCsv();
@@ -320,7 +320,7 @@ void EzPDFDownloader::onTasksReady(std::vector<PDF_Downloader::DownloadTask> tas
     {
         m_Tasks = filterAlreadyDownloaded();
     }
-    newTasksReady = true;
+    newTasksReady = true; //Bliver aldrig læst
     startBtn->setEnabled(true);
 }
 

@@ -1,0 +1,17 @@
+Feedback til Jeppe
+
+1. 
+Please, for the love of god, skriv kommentarer i koden.
+
+2.
+Funktions navngivning, dette kan også hjælpes på vej med kommentarer.
+Derudover hvis de gode kode principper skal følges, så navngiv med "_" og ikke Caps. Både variabler og funktioner.
+f.eks. browseExcel = browse_excel
+
+3.
+Fra chat:
+Hvis programmet bliver lukket undervejs så kører futures stadig.
+
+4.
+Mangler lidt mere opdeling. EzPDFDownloader laver rigtig meget mere ind at downloade pdf'er ;)
+Eventuelt, GUI class, Download, Processing, etc.

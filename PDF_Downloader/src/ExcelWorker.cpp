@@ -26,7 +26,7 @@ void ExcelWorker::process()
     emit finished();
 }
 
-std::vector<PDF_Downloader::DownloadTask> ExcelWorker::loadTasks(std::string excelFile, std::string brNumColName, std::string pdfColName)
+std::vector<PDF_Downloader::DownloadTask> ExcelWorker::loadTasks(std::string excelFile, std::string brNumColName, std::string pdfColName) // Navngivning mellem brNumColName og pdfColName
 {
 	if (fs::exists(excelFile) == false)
 	{
@@ -38,8 +38,8 @@ std::vector<PDF_Downloader::DownloadTask> ExcelWorker::loadTasks(std::string exc
 	doc.open(excelFile);
 	auto wks = doc.workbook().worksheet(1);
 
-	uint64_t brnumCol = 0;
-	uint64_t urlCol = 0;
+	uint64_t brnumCol = 0; //Forskel til brNumolName
+	uint64_t urlCol = 0;   //Forskel til pdfColName
 
 	// Read header row
 	auto headerRow = wks.row(1);
@@ -68,7 +68,7 @@ std::vector<PDF_Downloader::DownloadTask> ExcelWorker::loadTasks(std::string exc
 
 	std::vector<PDF_Downloader::DownloadTask> AllDownloadTasks;
 	AllDownloadTasks.reserve(lastRow);
-	for (uint64_t row = 2; row < lastRow; row++)
+	for (uint64_t row = 2; row < lastRow; row++) //Sidste row bliver ikke tjekket.
 	{
 		auto brCell = wks.cell(row, brnumCol);
 		auto urlCell = wks.cell(row, urlCol);
@@ -94,8 +94,8 @@ std::vector<PDF_Downloader::DownloadTask> ExcelWorker::loadTasks(std::string exc
 				AllDownloadTasks.push_back({ brNumber, "", { "Url is empty", 0, false } });
 				continue;
 			}
-			else if ((url.substr(0, 4) != "http") || (url.substr(url.length() - 3) != "pdf"))
-			{
+			else if ((url.substr(0, 4) != "http") || (url.substr(url.length() - 3) != "pdf")) //Very scary. Brug for try catch, hvis et "link" er blevet indsat der ikke er langt nok crasher det hele
+			{ //Overvej url.rfind i stedet.
 				AllDownloadTasks.push_back({ brNumber, url, { "Url is not a http or .pdf", 0, false } });
 				continue;
 			}
